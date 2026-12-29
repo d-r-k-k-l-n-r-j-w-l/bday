@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edb7bf">
+  <title>Dear You — A Letter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="art-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="pink-paper" x2=".85" y2="1">
+        <stop stop-color="#f7c9ba"/><stop offset=".55" stop-color="#edb4a6"/><stop offset="1" stop-color="#d9998c"/>
+      </linearGradient>
+      <linearGradient id="pink-flap" x2=".75" y2="1">
+        <stop stop-color="#f8cbbb"/><stop offset=".7" stop-color="#edb3a4"/><stop offset="1" stop-color="#d99688"/>
+      </linearGradient>
+      <radialGradient id="wax-red" cx=".34" cy=".25" r=".8">
+        <stop stop-color="#dc5548"/><stop offset=".55" stop-color="#b92d28"/><stop offset="1" stop-color="#851b1c"/>
+      </radialGradient>
+      <filter id="paper-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch" result="noise"/>
+        <feComposite in="noise" in2="SourceGraphic" operator="in" result="masked"/>
+        <feComponentTransfer in="masked" result="soft"><feFuncA type="linear" slope=".16"/></feComponentTransfer>
+        <feBlend in="SourceGraphic" in2="soft" mode="soft-light"/>
+      </filter>
+      <g id="envelope-back">
+        <rect x="2" y="2" width="376" height="268" rx="23" fill="#cb8f83"/>
+      </g>
+      <g id="envelope-front" filter="url(#paper-grain)">
+        <path d="M3 22 Q3 12 10 9 L190 143 L370 9 Q377 12 377 22 L377 247 Q377 269 355 269 L25 269 Q3 269 3 247Z" fill="url(#pink-paper)"/>
+        <path d="M12 259 Q75 199 190 143 Q292 195 368 259" fill="none" stroke="#bc8075" stroke-opacity=".55" stroke-width="1.6"/>
+        <path d="M15 261 Q80 202 190 148 Q296 201 365 261" fill="none" stroke="#f9d1c3" stroke-opacity=".55"/>
+      </g>
+      <g id="flap-art" filter="url(#paper-grain)">
+        <path d="M3 24 Q3 3 25 3 L355 3 Q377 3 377 24 Q362 53 199 153 Q190 159 181 153 Q35 60 3 24Z" fill="url(#pink-flap)"/>
+        <path d="M5 25 Q35 61 181 153 Q190 159 199 153 Q360 53 375 25" fill="none" stroke="#bf8174" stroke-opacity=".65" stroke-width="1.7"/>
+      </g>
+      <g id="seal-art">
+        <g fill="none" stroke="#89643e" stroke-width="1.8" stroke-linecap="round">
+          <path d="M205 156 Q236 110 252 47 M211 151 Q249 119 279 88 M227 130 Q239 89 230 65 M240 111 Q263 94 267 64 M220 140 Q254 132 272 119"/>
+        </g>
+        <g fill="#a17b4e">
+          <path d="M222 139 Q210 124 214 113 Q228 125 222 139Z M235 126 Q247 111 256 114 Q248 126 235 126Z M239 103 Q227 91 229 82 Q241 90 239 103Z M248 129 Q262 117 271 121 Q258 132 248 129Z"/>
+        </g>
+        <g fill="#c45460" stroke="#a84350" stroke-width=".7">
+          <path d="M252 51 Q240 46 244 39 Q250 38 252 45 Q251 34 258 35 Q264 39 256 47 Q265 40 267 47 Q264 53 252 51Z"/>
+          <path d="M230 68 Q219 65 220 58 Q225 55 229 63 Q227 51 234 53 Q240 57 233 65 Q241 58 245 64 Q241 70 230 68Z"/>
+          <path d="M267 67 Q258 63 260 57 Q265 54 267 62 Q267 51 273 53 Q279 57 271 65 Q281 59 283 65 Q278 70 267 67Z"/>
+          <path d="M279 91 Q270 88 272 81 Q277 78 279 86 Q279 75 285 77 Q291 81 283 89 Q292 83 295 89 Q290 94 279 91Z"/>
+          <path d="M272 122 Q263 119 264 113 Q269 109 272 117 Q271 107 278 108 Q283 112 276 119 Q284 114 287 120 Q282 125 272 122Z"/>
+        </g>
+        <path d="M149 153 Q153 128 176 122 Q189 116 205 124 Q231 129 234 151 Q241 171 226 189 Q218 205 194 205 Q176 210 161 195 Q144 185 145 168Z" fill="url(#wax-red)" stroke="#8d2522" stroke-width="2"/>
+        <path d="M155 157 Q158 136 179 130 Q192 125 205 132 Q226 139 226 158 Q231 179 215 190 Q196 200 177 192 Q156 184 155 165Z" fill="none" stroke="#e05b4a" stroke-width="3" opacity=".7"/>
+        <path d="M190 182 C181 172 168 162 171 151 C174 140 185 141 191 151 C198 138 211 143 211 154 C211 165 199 176 190 182Z" fill="none" stroke="#851e20" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M157 151 Q161 137 175 132 M202 197 Q214 195 220 186" fill="none" stroke="#f78770" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      </g>
+      <g id="closed-art">
+        <use href="#envelope-back"/><use href="#envelope-front"/><use href="#flap-art"/><use href="#seal-art"/>
+      </g>
+    </defs>
+  </svg>
+  <main class="scene" id="scene">
+    <div id="wind" class="wind" aria-hidden="true"></div>
+    <div id="ambient" class="ambient" aria-hidden="true"></div>
+    <section class="keepsake" id="keepsake" aria-label="Your letter">
+      <div class="envelope" id="envelope">
+        <svg class="art-layer back" viewBox="0 0 380 272" aria-hidden="true"><use href="#envelope-back"/></svg>
+        <svg class="art-layer front" viewBox="0 0 380 272" aria-hidden="true"><use href="#envelope-front"/></svg>
+        <svg class="art-layer flap" viewBox="0 0 380 272" aria-hidden="true"><use href="#flap-art"/></svg>
+        <svg class="art-layer open-flap" viewBox="0 0 380 272" aria-hidden="true">
+          <path d="M3 25 Q3 12 18 2 L170 -139 Q190 -158 210 -139 L362 2 Q377 12 377 25 L377 38 L3 38Z" fill="url(#pink-flap)" stroke="#bf8174" stroke-width="1.5"/>
+        </svg>
+        <svg class="art-layer wax" viewBox="0 0 380 272" aria-hidden="true"><use href="#seal-art"/></svg>
+        <div class="preview-paper" aria-hidden="true"><span>Dear You,</span><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+        <button class="seal" id="seal" aria-label="Open the letter" aria-expanded="false" aria-controls="paper"></button>
+        <button class="read" id="read" aria-label="Read the full letter" hidden></button>
+      </div>
+      <div class="decor preview-decor" aria-hidden="true"><img src="1.png" alt=""></div>
+      <article class="paper" id="paper" aria-hidden="true">
+        <img class="sticker sticker-top-left" src="1.png" alt="">
+        <img class="sticker sticker-bottom-left" src="2.png" alt="">
+        <img class="sticker sticker-bottom-right" src="3.png" alt="">
+        <p class="letter-date">A little letter for you</p>
+        <h1>Dear You,</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p class="signature">With warmth,</p>
+      </article>
+      <p class="hint" id="hint">Click the wax seal to open</p>
+      <button class="close" id="close" hidden>Fold the letter</button>
+    </section>
+  </main>
+</body>
+</html>
