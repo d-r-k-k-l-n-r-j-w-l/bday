@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#edb7bf">
-  <title>Dear You — A Letter</title>
+  <title>For Ate Aya — A Birthday Letter</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -74,21 +74,35 @@
           <path d="M3 25 Q3 12 18 2 L170 -139 Q190 -158 210 -139 L362 2 Q377 12 377 25 L377 38 L3 38Z" fill="url(#pink-flap)" stroke="#bf8174" stroke-width="1.5"/>
         </svg>
         <svg class="art-layer wax" viewBox="0 0 380 272" aria-hidden="true"><use href="#seal-art"/></svg>
-        <div class="preview-paper" aria-hidden="true"><span>Dear You,</span><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+        <div class="preview-stack" aria-hidden="true"></div>
+        <div class="preview-paper" aria-hidden="true"><span>Hello, Ate Aya!!</span><p>Happy 18th birthday!</p></div>
         <button class="seal" id="seal" aria-label="Open the letter" aria-expanded="false" aria-controls="paper"></button>
         <button class="read" id="read" aria-label="Read the full letter" hidden></button>
       </div>
       <div class="decor preview-decor" aria-hidden="true"><img src="1.png" alt=""></div>
-      <article class="paper" id="paper" aria-hidden="true">
-        <img class="sticker sticker-top-left" src="1.png" alt="">
-        <img class="sticker sticker-bottom-left" src="2.png" alt="">
-        <img class="sticker sticker-bottom-right" src="3.png" alt="">
-        <p class="letter-date">A little letter for you</p>
-        <h1>Dear You,</h1>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-        <p class="signature">With warmth,</p>
-      </article>
+      <div class="book" id="paper" role="region" aria-label="Birthday letter" tabindex="-1" aria-hidden="true">
+        <article class="paper" tabindex="-1">
+          <img class="sticker sticker-top-left" src="1.png" alt="">
+          <img class="sticker sticker-bottom-left" src="2.png" alt="">
+          <h1>Hello, Ate Aya!!</h1>
+          <p>First of all, happy, happy 18th birthday!! Can't believe na dalaga ka na, parang dati, bulilit ka lang na laging pinagtitrip-an ni Tita Gerly HAHAHAHA. But look at you now! You've grown into such a lovely young lady and a caring ate to our little cousins.</p>
+          <p>Thank you for being there for Ketch. Alam mo, at first, I was worried that she wouldn't have an ate she could run to whenever she needed one, especially na nasa malayo ako. But knowing that she has you makes my heart feel so much lighter. It gives me peace knowing she has someone like you by her side, someone she can count on and feel comfortable running to. I hope you know that the same goes for you. I'm here, too, whenever you need an ate to talk to, or someone to listen.</p>
+          <small class="page-number">1 / 2</small>
+        </article>
+        <article class="paper" tabindex="-1" hidden>
+          <img class="sticker sticker-bottom-right" src="3.png" alt="">
+          <p>You've grown into such a fine young lady, and I'm genuinely proud of the person you're becoming. As you step into this new chapter of your life, I hope you never feel the need to change who you are just to fit in or please other people. Always be yourself, stand by what you believe in, and never let anyone make you feel like you're not enough.</p>
+          <p>Please protect your heart. Not everyone you meet will have the same intentions as you, so be careful with who you let into your life, oki?</p>
+          <p>I hope life brings you so many beautiful things. Enjoy being 18, make memories, try new things, make mistakes, learn from them, and most importantly, enjoy every bit of this new chapter. You deserve all the happiness in the world.</p>
+          <p>Happy birthday again, Ayatot!</p>
+          <p class="signature">Love,<br>Ate Aziel</p>
+          <small class="page-number">2 / 2</small>
+        </article>
+        <nav class="page-nav" aria-label="Letter pages">
+          <button class="previous-page" id="previous-page" aria-label="Previous page" disabled>‹</button>
+          <button class="next-page" id="next-page" aria-label="Next page">›</button>
+        </nav>
+      </div>
       <p class="hint" id="hint">Click the wax seal to open</p>
       <button class="close" id="close" hidden>Fold the letter</button>
     </section>
