@@ -8,7 +8,23 @@ const close = document.querySelector('#close');
 const read = document.querySelector('#read');
 const hint = document.querySelector('#hint');
 const ambient = document.querySelector('#ambient');
+const pages = [...paper.querySelectorAll('.paper')];
+const previousPage = document.querySelector('#previous-page');
+const nextPage = document.querySelector('#next-page');
+let pageIndex = 0;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function showPage(index, focus = false) {
+  if (index < 0 || index >= pages.length) return;
+  pageIndex = index;
+  pages.forEach((page, i) => { page.hidden = i !== index; });
+  previousPage.disabled = index === 0;
+  nextPage.disabled = index === pages.length - 1;
+  if (focus) {
+    pages[index].focus({ preventScroll: true });
+    if (paper.getBoundingClientRect().top < 0) paper.scrollIntoView({ block: 'start' });
+  }
+}
 
 function drawEnvelope(container) {
   const ns = 'http://www.w3.org/2000/svg';
@@ -62,6 +78,7 @@ function startWind() {
 }
 
 function setOpen(open) {
+  if (!open) showPage(0);
   if (!open) scene.classList.remove('shared-reveal', 'scatter-active');
   else if (!scene.classList.contains('shared-reveal')) scene.classList.add('scatter-active');
   keepsake.classList.remove('preview');
@@ -91,8 +108,13 @@ function setOpen(open) {
       ambient.append(letter);
     }
   }
-  if (open) close.focus({ preventScroll: true });
-  else seal.focus({ preventScroll: true });
+  if (open) {
+    paper.focus({ preventScroll: true });
+    if (window.matchMedia('(max-width: 760px)').matches) window.scrollTo(0, 0);
+  } else {
+    window.scrollTo(0, 0);
+    seal.focus({ preventScroll: true });
+  }
 }
 
 keepsake.addEventListener('pointermove', event => {
@@ -115,7 +137,7 @@ seal.addEventListener('click', () => {
   read.focus({ preventScroll: true });
 });
 read.addEventListener('click', () => {
-  if (document.startViewTransition && !reducedMotion.matches) {
+  if (document.startViewTransition && !reducedMotion.matches && window.matchMedia('(min-width: 761px)').matches) {
     scene.classList.add('shared-reveal');
     const transition = document.startViewTransition(() => setOpen(true));
     transition.ready.then(
@@ -127,7 +149,13 @@ read.addEventListener('click', () => {
   }
 });
 close.addEventListener('click', () => setOpen(false));
+previousPage.addEventListener('click', () => showPage(pageIndex - 1, true));
+nextPage.addEventListener('click', () => showPage(pageIndex + 1, true));
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && (keepsake.classList.contains('open') || keepsake.classList.contains('preview'))) setOpen(false);
+  if (keepsake.classList.contains('open') && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    event.preventDefault();
+    showPage(pageIndex + (event.key === 'ArrowRight' ? 1 : -1), true);
+  }
 });
 startWind();
